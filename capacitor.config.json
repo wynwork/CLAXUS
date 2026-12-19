@@ -1,0 +1,7 @@
+{
+  "appId": "com.claxus.media",
+  "appName": "CLAXUS",
+  "webDir": ".",
+  "bundledWebRuntime": false,
+  "server": {"androidScheme": "https"}
+}

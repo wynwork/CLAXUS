@@ -1,0 +1,21 @@
+{
+  "name": "claxus",
+  "version": "2.0.0",
+  "private": true,
+  "description": "CLAXUS cross-platform media downloader and organizer",
+  "scripts": {
+    "desktop": "npm --prefix desktop start",
+    "desktop:build": "npm --prefix desktop run dist",
+    "mobile:sync": "npx cap sync",
+    "mobile:add:android": "npx cap add android",
+    "mobile:add:ios": "npx cap add ios"
+  },
+  "dependencies": {
+    "@capacitor/core": "^7.0.0"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^7.0.0",
+    "@capacitor/android": "^7.0.0",
+    "@capacitor/ios": "^7.0.0"
+  }
+}

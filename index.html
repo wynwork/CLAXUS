@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#050505">
+  <meta name="description" content="CLAXUS — your personal media download hub.">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="assets/claxus-logo.png">
+  <link rel="stylesheet" href="styles.css">
+  <title>CLAXUS — Media Downloader</title>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand"><img src="assets/claxus-logo.png" alt="CLAXUS logo"><span>CLAXUS</span></div>
+      <div class="nav-label">WORKSPACE</div>
+      <button class="nav-item active" data-view="download"><span>↓</span> Downloader</button>
+      <button class="nav-item" data-view="library"><span>▤</span> My downloads</button>
+      <button class="nav-item" data-view="about"><span>◈</span> Supported sources</button>
+      <div class="sidebar-bottom">
+        <div class="status-dot"></div><span>Private by design</span>
+        <p>CLAXUS release<br>Version 2.0.0</p>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div class="mobile-brand"><img src="assets/claxus-logo.png" alt="CLAXUS"></div>
+        <div class="breadcrumb">Workspace <span>/</span> <b id="crumb">Downloader</b></div>
+        <div class="top-actions"><span class="platform-pill">CROSS-PLATFORM MEDIA TOOL</span><button class="avatar">C</button></div>
+      </header>
+
+      <section class="view active" id="download-view">
+        <div class="intro">
+          <div class="eyebrow">YOUR MEDIA. ONE WORKSPACE.</div>
+          <h1>Download what<br><em>you love.</em></h1>
+          <p>Save media you own or have permission to download, all in one place.</p>
+        </div>
+
+        <div class="download-card">
+          <div class="card-head"><div><span class="live-dot"></span> QUICK DOWNLOAD</div><span class="step">01 / ADD A LINK</span></div>
+          <label class="url-label" for="urlInput">Paste a media link</label>
+          <div class="url-box">
+            <span class="link-icon">↗</span>
+            <input id="urlInput" type="url" placeholder="https://example.com/video.mp4" autocomplete="url">
+            <button id="pasteBtn" class="paste-btn">Paste</button>
+          </div>
+          <div class="detected" id="detected"><span class="detect-icon">◎</span><span id="detectText">Waiting for a link</span><span class="detect-status">AUTO-DETECT</span></div>
+          <div class="web-key-row">
+            <label for="accessKey">WEB ACCESS KEY <span>(if required by the site owner)</span></label>
+            <input id="accessKey" type="password" placeholder="Enter access key" autocomplete="current-password">
+          </div>
+          <div class="options-row">
+            <div class="option-group"><label for="kind">MEDIA TYPE</label><select id="kind"><option value="auto">Auto detect</option><option value="video">Video</option><option value="image">Image</option><option value="audio">Audio / file</option></select></div>
+            <div class="option-group"><label for="quality">QUALITY</label><select id="quality"><option>Original / source quality</option><option>1080p (when available)</option><option>720p (when available)</option><option>480p (when available)</option></select></div>
+          </div>
+          <button id="downloadBtn" class="download-btn"><span>↓</span> Download media <b>↗</b></button>
+          <div class="download-status" id="downloadStatus" aria-live="polite"></div><p class="fine-print">Public media pages and direct media links are supported where the source permits downloading. Never use CLAXUS to bypass DRM or access restrictions.</p>
+        </div>
+
+        <div class="section-heading"><div><span class="eyebrow">BUILT FOR YOUR FLOW</span><h2>Everything in one place.</h2></div><span class="muted">CLAXUS CORE</span></div>
+        <div class="feature-grid">
+          <article class="feature"><div class="feature-icon">▣</div><h3>Video & images</h3><p>Keep supported videos, photos and files organized.</p></article>
+          <article class="feature"><div class="feature-icon">▤</div><h3>Download library</h3><p>See your recent downloads and open saved files.</p></article>
+          <article class="feature"><div class="feature-icon">⇄</div><h3>Cross-platform</h3><p>Designed to grow across desktop and mobile.</p></article>
+        </div>
+      </section>
+
+      <section class="view" id="library-view">
+        <div class="page-title"><div class="eyebrow">YOUR COLLECTION</div><h1>My downloads.</h1><p class="muted">Downloads made from this browser are listed here.</p></div>
+        <div id="libraryList" class="library-list"><div class="empty"><span>▤</span><h3>No downloads yet</h3><p>Your completed downloads will appear here.</p></div></div>
+      </section>
+
+      <section class="view" id="about-view">
+        <div class="page-title"><div class="eyebrow">SOURCE COMPATIBILITY</div><h1>Supported sources.</h1><p class="muted">CLAXUS uses permitted source integrations and direct media links.</p></div>
+        <div class="source-grid">
+          <div class="source"><b>Direct media URLs</b><span class="tag ready">AVAILABLE NOW</span><p>Direct MP4, WebM, JPG, PNG, GIF and other browser-downloadable files.</p></div>
+          <div class="source"><b>Public media pages</b><span class="tag ready">EXTRACTOR ENGINE</span><p>Public URLs supported by the optional yt-dlp engine may work, subject to each site's rules and technical availability. Private/login-only content is not supported.</p></div>
+          <div class="source"><b>Instagram · X · TikTok · YouTube and more</b><span class="tag planned">SOURCE-DEPENDENT</span><p>Support varies by site, region, account state and platform changes. Use only content you own or have permission to save.</p></div>
+        </div>
+        <div class="notice"><b>Important</b><p>CLAXUS does not bypass DRM, private accounts, paywalls, authentication, or access controls. Only download content you own or are authorized to save. Some platforms prohibit downloading outside their official features.</p></div>
+      </section>
+      <footer>© 2026 CLAXUS <span>Built for your media workflow.</span></footer>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>

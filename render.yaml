@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: claxus-web
+    runtime: docker
+    plan: starter
+    healthCheckPath: /api/health
+    envVars:
+      - key: CLAXUS_ACCESS_KEY
+        generateValue: true
+      - key: PYTHONUNBUFFERED
+        value: "1"

@@ -1,0 +1,4 @@
+CLAXUS is a tool for saving media that the user owns or is authorized to download.
+Users are responsible for complying with copyright law, platform terms, privacy rights,
+and local law. CLAXUS does not authorize downloading protected, private, or restricted
+content and does not bypass DRM, authentication, paywalls, or access controls.
